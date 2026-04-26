@@ -65,4 +65,17 @@ describe('authMiddleware', () => {
     expect((req as any).user).toEqual(fakeUser);
     expect(next).toHaveBeenCalled();
   });
+
+  it('attaches user with undefined email when token has no email', async () => {
+    const fakeUser = { id: 'user-456', email: undefined };
+    mockGetUser.mockResolvedValue({ data: { user: fakeUser }, error: null });
+    const req = makeReq('Bearer valid-token');
+    const res = makeRes();
+    const next = jest.fn();
+
+    await authMiddleware(req as Request, res as unknown as Response, next as NextFunction);
+
+    expect((req as any).user).toEqual({ id: 'user-456', email: undefined });
+    expect(next).toHaveBeenCalled();
+  });
 });
