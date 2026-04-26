@@ -1,36 +1,50 @@
+import { SyncableRecord } from './sync.types';
+
 export interface SaveLocation {
   latitude: number;
   longitude: number;
-  label: string;
+  label: string;  // "Mumbai, Maharashtra"
 }
 
-export interface Contact {
+export interface Contact extends SyncableRecord {
   id: string;
   user_id: string;
   name: string;
-  phone_number: string;
-  reason?: string;
+  phone_number: string;  // E.164 format: "+919876543210"
+  reason: string;
   avatar_url?: string;
   tags?: string[];
   lat?: number;
   lng?: number;
   location_label?: string;
-  created_at: string;
-  updated_at: string;
+  created_at: string;    // ISO 8601
 }
 
-export type CreateContactInput = Omit<Contact, 'id' | 'user_id' | 'created_at' | 'updated_at'>;
-
-export interface TimelineNote {
+export interface TimelineNote extends SyncableRecord {
   id: string;
   contact_id: string;
   user_id: string;
   note: string;
-  note_type: "auto" | "manual" | "call_log";
+  note_type: 'auto' | 'manual' | 'call_log';
   lat?: number;
   lng?: number;
   location_label?: string;
   created_at: string;
 }
 
-export type AddNoteInput = Pick<TimelineNote, 'note'> & Partial<Pick<TimelineNote, 'note_type' | 'lat' | 'lng' | 'location_label'>>;
+export interface CreateContactInput {
+  name: string;
+  phone_number: string;
+  reason: string;
+  lat?: number;
+  lng?: number;
+  location_label?: string;
+  tags?: string[];
+}
+
+export interface UpdateContactInput {
+  name?: string;
+  reason?: string;
+  tags?: string[];
+  avatar_url?: string;
+}
